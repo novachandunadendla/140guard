@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>140Guard — Student work limits in Germany, without the panic</title>
+<meta name="description" content="Track shifts, earnings, the 140-day student work account, 20h lecture weeks and document expiry. Free, private, on your device.">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="logo">🛡️ 140Guard</div><p>Know your days before the Ausländerbehörde does.</p></header>
+<main>
+<section class="cards">
+ <article><h2>Work-day account</h2><div class="big"><span id="daysUsed">0</span><small>/140</small></div>
+  <div class="bar"><i id="dayBar"></i></div><p id="daysLeft"></p>
+  <small>§16b: 140 full / 280 half days/year. We auto-pick daily vs weekly (2.5) counting, whichever is better for you.</small></article>
+ <article><h2>This week</h2><div class="big" id="weekHours">0 / 20 h</div>
+  <div class="bar amber"><i id="weekBar"></i></div><p id="weekWarn"></p></article>
+ <article><h2>Earnings this month</h2><div class="big" id="earn">€0.00</div><p id="earnWarn"></p></article>
+</section>
+
+<section><h2>Add a shift</h2>
+<form id="shiftForm">
+ <label>Date<input type="date" id="date" required></label>
+ <label>Employer<input id="employer" placeholder="Uber Eats / Warehouse / Café"></label>
+ <label>Start<input type="time" id="start" value="15:00" required></label>
+ <label>End<input type="time" id="end" value="21:00" required></label>
+ <label>Break (min)<input type="number" id="breakMin" value="30" min="0"></label>
+ <label>€ / hour<input type="number" id="rate" value="13.90" step="0.01" min="0"></label>
+ <label class="check"><input type="checkbox" id="lecturePeriod" checked> Lecture period (Vorlesungszeit)</label>
+ <label class="check"><input type="checkbox" id="universityJob"> University job (HiWi — exempt from day account)</label>
+ <button id="addShift" type="submit">Add shift</button>
+</form>
+<div class="row"><button id="demo">Load demo data</button><button id="export">Export CSV</button><button id="clear" class="danger">Clear all</button></div>
+<ul id="shiftList"></ul></section>
+
+<section><h2>Document expiry</h2>
+<form id="docForm"><label>Document<input id="docName" placeholder="Residence permit / bag certification / enrolment" required></label>
+<label>Expiry<input type="date" id="docExpiry" required></label><button type="submit">Track document</button></form>
+<ul id="docList"></ul></section>
+
+<section><h2>German phrases for your shift</h2><ul class="phrases">
+<li><b>Ich bin Student und darf maximal 20 Stunden pro Woche arbeiten.</b><br><small>I am a student and may work max. 20 hours per week.</small></li>
+<li><b>Können Sie mir die Schicht bitte schriftlich bestätigen?</b><br><small>Can you confirm the shift in writing, please?</small></li>
+<li><b>Meine Arbeitszeit war heute von … bis … Uhr.</b><br><small>My working time today was from … to …</small></li>
+<li><b>Ich brauche eine Lohnabrechnung für diesen Monat.</b><br><small>I need a payslip for this month.</small></li>
+<li><b>Das Dokument läuft bald ab, ich lade es neu hoch.</b><br><small>The document expires soon, I will re-upload it.</small></li>
+</ul></section>
+<footer>Private by design: data stays in this browser (localStorage). No account, no tracking. <a href="impressum.html">Impressum &amp; Privacy</a><br>
+⚠️ Guidance only, not legal advice. Rules: §16b AufenthG 140/280 days since 1 Mar 2024; Werkstudent 20h lecture-period privilege is a separate social-insurance rule. Verify with your Ausländerbehörde / university.</footer>
+</main><script src="app.js"></script></body></html>
